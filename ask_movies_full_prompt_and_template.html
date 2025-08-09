@@ -1,0 +1,136 @@
+<!--
+ASK MOVIES — 300-word Specification Prompt
+
+Develop ASK MOVIES, a premium, fully responsive movie download and streaming platform that emphasizes speed, clarity, and cinematic presentation. The interface should adopt a dark gradient canvas with striking accents—deep crimson, metallic gold, and neon cyan—applied strategically to CTAs and active navigation. The site architecture features a fixed left-side navigation column with the ASK MOVIES logotype and icon-accompanied links: Home; Movies (Bollywood, South Indian, Hollywood, Hindi Dubbed, English Dubbed); Web Series (Hindi Dubbed, English Dubbed, K-Drama, C-Drama); About; Privacy; Terms; Contact; FAQs; Feedback. Implement a mandatory sign-in/sign-up modal presented on first ingress; no content should be accessible prior to authentication.
+
+Home should present a predictive search with category filters, then a dynamic card grid for media assets with poster art, metadata, ratings, and dual CTAs (Download Now / Watch Now). Provide robust filter and sort controls (genre, language, year, rating) plus support for pagination or infinite scroll for large catalogs. All imagery must be lazy-loaded; interactions should include subtle hover scaling, luminance elevation, and micro-transitions for navigation fidelity. Deliver a mobile-first responsive layout, semantic HTML5 markup, Open Graph metadata, and optimized assets within a modular project structure (css/, js/, images/, videos/). Include footer utilities—copyright, quick links to Privacy and About, social icons (Facebook, Instagram, Twitter, Telegram, YouTube, WhatsApp), and a newsletter subscription.
+
+Produce clean, maintainable HTML, CSS, and vanilla JavaScript that demonstrates the required behaviors and layout. The code should be ready-to-run locally and easily integrable with backend APIs for authentication and content feeds.
+-->
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ASK MOVIES — Home</title>
+  <meta name="description" content="ASK MOVIES — Download and stream movies and web series." />
+  <meta property="og:title" content="ASK MOVIES" />
+  <meta property="og:description" content="Premium movie downloads and streaming." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#071021;--panel:#0b1220;--muted:#9aa6b2;--accent:#e50914;--accent2:#ffb700;--glass:rgba(255,255,255,0.03);}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,system-ui,Arial;color:#e6eef8;background:linear-gradient(180deg,var(--bg),#02040a);}
+    .app{display:flex;min-height:100vh}
+    .sidebar{width:260px;background:linear-gradient(180deg,var(--panel),#07111a);padding:28px 18px;position:fixed;left:0;top:0;bottom:0}
+    .brand{font-weight:800;font-size:20px;letter-spacing:1px;color:var(--accent);margin-bottom:18px}
+    .nav{display:flex;flex-direction:column;gap:6px}
+    .nav a{color:#cfe6ff;padding:10px;border-radius:8px;display:flex;gap:10px;align-items:center;text-decoration:none}
+    .nav a:hover{background:var(--glass)}
+    main{margin-left:260px;flex:1;padding:26px}
+    header{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+    .search{flex:1;display:flex;gap:8px}
+    .search input{flex:1;padding:10px 12px;border-radius:10px;border:0;background:#09131a;color:inherit}
+    .btn{background:linear-gradient(90deg,var(--accent),#ff4f4f);border:0;padding:10px 14px;border-radius:10px;color:white;font-weight:700;cursor:pointer}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);border-radius:10px;overflow:hidden;box-shadow:0 8px 30px rgba(2,6,23,0.6);transition:transform .18s ease}
+    .card:hover{transform:translateY(-8px)}
+    .poster{height:260px;background:#061018}
+    .poster img{width:100%;height:100%;object-fit:cover;display:block}
+    .card-body{padding:10px}
+    .title{font-weight:700;margin:0 0 6px}
+    .meta{font-size:13px;color:var(--muted)}
+    footer{margin-top:28px;color:var(--muted);padding:22px 0}
+    .footer-links{display:flex;gap:12px;flex-wrap:wrap}
+    .overlay-auth{position:fixed;inset:0;background:rgba(2,6,23,0.7);display:flex;align-items:center;justify-content:center;z-index:80}
+    .auth-box{background:linear-gradient(180deg,#071223,#08111a);padding:22px;border-radius:12px;width:420px;box-shadow:0 18px 50px rgba(2,6,23,0.8)}
+    .hidden{display:none}
+    @media (max-width:900px){.sidebar{position:relative;width:100%;display:flex;flex-direction:row;gap:12px;padding:12px}.app{flex-direction:column}.nav{flex-direction:row;overflow:auto}}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">ASK MOVIES</div>
+      <nav class="nav" aria-label="Main">
+        <a href="#">🏠 Home</a>
+        <a href="#">🎬 Movies</a>
+        <a href="#">📺 Web Series</a>
+        <a href="#">ℹ️ About</a>
+        <a href="#">🔒 Privacy</a>
+        <a href="#">📜 Terms</a>
+        <a href="#">✉️ Contact</a>
+        <a href="#">❓ FAQs</a>
+        <a href="#">💬 Feedback</a>
+      </nav>
+    </aside>
+
+    <main>
+      <header>
+        <div style="font-weight:800;font-size:18px">Welcome to ASK MOVIES</div>
+        <div class="search">
+          <input id="q" placeholder="Search movies, actors, genres..." aria-label="Search" />
+          <button class="btn" id="searchBtn">Search</button>
+        </div>
+        <div style="width:8px"></div>
+      </header>
+
+      <section>
+        <h2 style="margin:0 0 12px">Popular</h2>
+        <div class="grid" id="grid"></div>
+      </section>
+
+      <footer>
+        <div class="footer-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">About</a>
+          <a href="#">Contact</a>
+        </div>
+        <div style="margin-top:12px">© ASK MOVIES 2025</div>
+      </footer>
+    </main>
+  </div>
+
+  <div id="auth" class="overlay-auth">
+    <div class="auth-box">
+      <h3 style="margin:0 0 12px">Sign in to ASK MOVIES</h3>
+      <input id="email" placeholder="Email" style="width:100%;padding:10px;margin-bottom:8px;border-radius:8px;border:0;background:#07121a;color:inherit" />
+      <input id="pass" type="password" placeholder="Password" style="width:100%;padding:10px;margin-bottom:12px;border-radius:8px;border:0;background:#07121a;color:inherit" />
+      <div style="display:flex;gap:8px;justify-content:flex-end">
+        <button class="btn" id="signin">Sign In</button>
+        <button class="btn" id="signup">Sign Up</button>
+      </div>
+      <div style="color:var(--muted);font-size:13px;margin-top:10px">You must sign in or register to access content.</div>
+    </div>
+  </div>
+
+  <script>
+    const data = Array.from({length:12}).map((_,i)=>({id:i+1,title:`Sample Movie ${i+1}`,year:2020+(i%6),genre:['Action','Drama','Sci-fi'][i%3],img:`https://picsum.photos/seed/ask${i+1}/600/900`}));
+    const grid = document.getElementById('grid');
+    function render(list=data){
+      grid.innerHTML='';
+      list.forEach(item=>{
+        const c = document.createElement('div'); c.className='card';
+        c.innerHTML = `<div class="poster"><img loading="lazy" src="${item.img}" alt="${item.title}"></div><div class="card-body"><div class="title">${item.title}</div><div class="meta">${item.genre} • ${item.year}</div><div style="margin-top:8px;display:flex;gap:8px"><button class="btn" onclick="watch(${item.id})">Watch Now</button><button class="btn" style="background:var(--accent2)" onclick="download(${item.id})">Download Now</button></div></div>`;
+        grid.appendChild(c);
+      });
+    }
+    function watch(id){alert('Play movie id: '+id)}
+    function download(id){alert('Download movie id: '+id)}
+
+    // Authentication enforcement on first visit
+    const authOverlay = document.getElementById('auth');
+    const signin = document.getElementById('signin');
+    const signup = document.getElementById('signup');
+
+    function hideAuth(){authOverlay.classList.add('hidden');render();}
+    signin.addEventListener('click', ()=>{ hideAuth(); });
+    signup.addEventListener('click', ()=>{ hideAuth(); });
+
+    // Basic search
+    document.getElementById('searchBtn').addEventListener('click', ()=>{ const q = document.getElementById('q').value.trim().toLowerCase(); if(!q){render();return;} render(data.filter(d=>d.title.toLowerCase().includes(q))); });
+    document.getElementById('q').addEventListener('keydown', (e)=>{ if(e.key==='Enter'){document.getElementById('searchBtn').click()} });
+  </script>
+</body>
+</html>
